@@ -1,0 +1,63 @@
+{
+  "connections": [
+    {
+      "name": "local-sqlite",
+      "type": "sqlite",
+      "filePath": "./data/app.db",
+      "group": "Local",
+      "tags": ["dev"]
+    },
+    {
+      "name": "staging-postgres",
+      "type": "postgresql",
+      "host": "127.0.0.1",
+      "port": 5432,
+      "database": "app_staging",
+      "username": "analyst",
+      "password": "${STAGING_PG_PASSWORD}",
+      "ssl": false,
+      "group": "Staging",
+      "tags": ["readonly"]
+    },
+    {
+      "name": "prod-mysql-bastion",
+      "type": "mysql",
+      "host": "10.0.10.25",
+      "port": 3306,
+      "database": "commerce",
+      "username": "ro_user",
+      "password": "${PROD_MYSQL_PASSWORD}",
+      "ssl": true,
+      "group": "Production",
+      "tags": ["prod", "ssh"],
+      "ssh": {
+        "host": "bastion.example.com",
+        "port": 22,
+        "username": "ops",
+        "authMethod": "privateKey",
+        "privateKeyPath": "~/.ssh/id_ed25519"
+      }
+    },
+    {
+      "name": "reporting-mssql",
+      "type": "mssql",
+      "host": "sql.internal.example.com",
+      "port": 1433,
+      "database": "ReportingDB",
+      "username": "bi_reader",
+      "password": "${REPORTING_MSSQL_PASSWORD}",
+      "ssl": true,
+      "group": "Analytics"
+    },
+    {
+      "name": "cache-redis",
+      "type": "redis",
+      "host": "127.0.0.1",
+      "port": 6379,
+      "database": "0",
+      "password": "${CACHE_REDIS_PASSWORD}",
+      "ssl": false,
+      "group": "Cache"
+    }
+  ]
+}

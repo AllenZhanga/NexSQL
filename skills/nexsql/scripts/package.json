@@ -1,0 +1,17 @@
+{
+  "name": "nexsql-skill-scripts",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Multi-database review-first CLI for the NexSQL Agent Skill (MySQL, PostgreSQL, SQL Server, SQLite, Redis + SSH tunnel)",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "mssql": "^11.0.1",
+    "mysql2": "^3.11.0",
+    "pg": "^8.13.0",
+    "redis": "^4.7.0",
+    "ssh2": "^1.17.0"
+  }
+}
